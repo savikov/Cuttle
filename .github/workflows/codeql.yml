@@ -18,14 +18,10 @@ jobs:
         with:
           languages: swift
           build-mode: manual
-      # CodeQL traces Swift. The separate macOS build compiles and checks Metal.
-      # https://github.com/github/codeql-action/issues/3978
+      # SwiftPM builds the Swift sources without Xcode's traced package resolution or Metal compiler.
+      # https://github.com/github/codeql/issues/22121
       - name: Build Swift for CodeQL
-        run: >-
-          xcodebuild -project Converter.xcodeproj -scheme Converter
-          -configuration Release -derivedDataPath build ONLY_ACTIVE_ARCH=YES
-          'EXCLUDED_SOURCE_FILE_NAMES=*.metal'
-          CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO
-          COMPILATION_CACHE_ENABLE_CACHING=NO SWIFT_ENABLE_COMPILE_CACHE=NO
-          SWIFT_USE_INTEGRATED_DRIVER=NO SWIFT_OPTIMIZATION_LEVEL=-Onone build
+        run: |
+          cp .github/codeql/Package.swift Package.swift
+          swift build --jobs 2
       - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4
