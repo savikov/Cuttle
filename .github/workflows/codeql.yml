@@ -18,6 +18,11 @@ jobs:
         with:
           languages: swift
           build-mode: manual
-      - run: xcrun metal --version || xcodebuild -downloadComponent MetalToolchain
-      - run: xcodebuild -project Converter.xcodeproj -scheme Converter -configuration Release -derivedDataPath build ONLY_ACTIVE_ARCH=YES build
+      # CodeQL traces Swift. The separate macOS build compiles and checks Metal.
+      # https://github.com/github/codeql-action/issues/3978
+      - name: Build Swift for CodeQL
+        run: >-
+          xcodebuild -project Converter.xcodeproj -scheme Converter
+          -configuration Release -derivedDataPath build ONLY_ACTIVE_ARCH=YES
+          'EXCLUDED_SOURCE_FILE_NAMES=*.metal' build
       - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4
