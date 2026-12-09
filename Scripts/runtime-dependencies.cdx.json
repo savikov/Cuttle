@@ -1,0 +1,17 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "components": [
+    {"type":"application","name":"FFmpeg","version":"9.1","purl":"pkg:generic/ffmpeg@9.1"},
+    {"type":"library","name":"libvpx","version":"1.17.0","purl":"pkg:generic/libvpx@1.17.0"},
+    {"type":"library","name":"libwebp","version":"1.6.0","purl":"pkg:generic/libwebp@1.6.0"},
+    {"type":"library","name":"Opus","version":"1.6.1","purl":"pkg:generic/opus@1.6.1"},
+    {"type":"library","name":"LAME","version":"3.100","purl":"pkg:generic/lame@3.100"},
+    {"type":"library","name":"libjxl","version":"0.13.0","purl":"pkg:generic/libjxl@0.13.0"},
+    {"type":"library","name":"Brotli","version":"db24a98aed38a16de78cc05ca15cdd8dc2a0d92d","purl":"pkg:generic/brotli@db24a98aed38a16de78cc05ca15cdd8dc2a0d92d"},
+    {"type":"library","name":"Highway","version":"457c891775a7397bdb0376bb1031e6e027af1c48","purl":"pkg:generic/highway@457c891775a7397bdb0376bb1031e6e027af1c48"},
+    {"type":"library","name":"skcms","version":"96d9171c94b937a1b5f0293de7309ac16311b722","purl":"pkg:generic/skcms@96d9171c94b937a1b5f0293de7309ac16311b722"},
+    {"type":"application","name":"LibreOffice","version":"26.8.3","purl":"pkg:generic/libreoffice@26.8.3"}
+  ]
+}

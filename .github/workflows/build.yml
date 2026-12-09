@@ -1,0 +1,26 @@
+name: macOS build
+"on":
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: xcodebuild -version
+      - run: xcrun metal --version || xcodebuild -downloadComponent MetalToolchain
+      - run: xcodebuild -project Converter.xcodeproj -scheme Converter -configuration Release -derivedDataPath build 'ARCHS=arm64 x86_64' ONLY_ACTIVE_ARCH=NO build
+      - run: |
+          architectures=$(lipo -archs build/Build/Products/Release/Cuttle.app/Contents/MacOS/Cuttle)
+          for architecture in arm64 x86_64; do
+            case " $architectures " in
+              *" $architecture "*) ;;
+              *) exit 1 ;;
+            esac
+          done
+          swiftc -swift-version 6 Core/*.swift Engines/*.swift Tests/ConversionTests.swift -o build/conversion-tests
+          build/conversion-tests

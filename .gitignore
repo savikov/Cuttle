@@ -1,0 +1,8 @@
+.build/
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.DS_Store
+# Local visual reference, not a redistributable asset.
+/convert.mp4
