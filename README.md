@@ -8,13 +8,8 @@
 
 <p align="center">
   <a href="docs/media/cuttle-demo.mp4">
-    <img src="docs/media/cuttle-demo.gif" alt="Cuttle demo: drop a PNG, choose WebP, convert and view the result" width="744">
+    <img src="docs/media/cuttle-showcase.webp" alt="Cuttle demo above two screenshots showing WebP conversion settings and the finished result. Open the MP4." width="744">
   </a>
-</p>
-
-<p align="center">
-  <img src="docs/screenshots/convert-dark.png" alt="Cuttle shows the WebP destination and image settings for a PNG file" width="370">
-  <img src="docs/screenshots/result-dark.png" alt="Cuttle confirms that the converted file is ready to show in Finder" width="370">
 </p>
 
 <p align="center">
