@@ -3,7 +3,17 @@ name: CodeQL
   pull_request:
   push:
     branches: [main]
+    paths-ignore:
+      - README.md
+      - CHANGELOG.md
+      - CONTRIBUTING.md
+      - SECURITY.md
+      - THIRD_PARTY_NOTICES.md
+      - 'docs/**'
   workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
   security-events: write
