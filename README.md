@@ -7,17 +7,23 @@
 <p align="center">Offline file conversion from the macOS menu bar.</p>
 
 <p align="center">
+  <a href="docs/media/cuttle-demo.mp4">
+    <img src="docs/media/cuttle-demo.gif" alt="Cuttle demo: drop a PNG, choose WebP, convert and view the result" width="744">
+  </a>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/convert-dark.png" alt="Cuttle shows the WebP destination and image settings for a PNG file" width="370">
+  <img src="docs/screenshots/result-dark.png" alt="Cuttle confirms that the converted file is ready to show in Finder" width="370">
+</p>
+
+<p align="center">
   <a href="https://github.com/savikov/Cuttle/releases"><strong>Releases</strong></a> ·
   <a href="#formats">Formats</a> ·
   <a href="docs/build.md">Build from source</a>
 </p>
 
 <p align="center"><sub>macOS 15+ · Apple Silicon and Intel · Alpha</sub></p>
-
-<p align="center">
-  <img src="docs/screenshots/convert-dark.png" alt="Cuttle shows the WebP destination and image settings for a PNG file" width="370">
-  <img src="docs/screenshots/result-dark.png" alt="Cuttle confirms that the converted file is ready to show in Finder" width="370">
-</p>
 
 Drop files from Finder, choose an output, and convert. Cuttle saves results beside the originals or in a folder you choose. Conversion runs locally on your Mac, with the media and office engines included in the app.
 
