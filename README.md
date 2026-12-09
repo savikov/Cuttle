@@ -1,36 +1,47 @@
-# Cuttle
-
-A file converter in your Mac’s menu bar. Drop files from Finder, choose an action, and convert. Results are saved beside the originals or in a folder you choose.
-
-Cuttle works offline, with media and office engines included in the app. It supports Apple Silicon and Intel Macs running macOS 15 or later.
-
-<p>
-  <img src="docs/screenshots/convert-light.png" alt="Cuttle ready to convert a PNG image to WebP" width="370">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/result-dark.png">
-    <img src="docs/screenshots/result-light.png" alt="Conversion complete with Show in Finder and Back actions" width="370">
-  </picture>
+<p align="center">
+  <img src="App/Assets.xcassets/AppIcon.appiconset/icon-128@2x.png" width="100" alt="Cuttle app icon">
 </p>
+
+<h1 align="center">Cuttle</h1>
+
+<p align="center">Offline file conversion from the macOS menu bar.</p>
+
+<p align="center">
+  <a href="https://github.com/savikov/Cuttle/releases"><strong>Releases</strong></a> ·
+  <a href="#formats">Formats</a> ·
+  <a href="docs/build.md">Build from source</a>
+</p>
+
+<p align="center"><sub>macOS 15+ · Apple Silicon and Intel · Alpha</sub></p>
+
+<p align="center">
+  <img src="docs/screenshots/convert-dark.png" alt="Cuttle shows the WebP destination and image settings for a PNG file" width="370">
+  <img src="docs/screenshots/result-dark.png" alt="Cuttle confirms that the converted file is ready to show in Finder" width="370">
+</p>
+
+Drop files from Finder, choose an output, and convert. Cuttle saves results beside the originals or in a folder you choose. Conversion runs locally on your Mac, with the media and office engines included in the app.
 
 ## Install
 
-Download the ZIP for your Mac from **Releases → Assets**.
+Choose the ZIP for your Mac under [Releases → Assets](https://github.com/savikov/Cuttle/releases).
 
-| Mac | Download |
+| Mac | Build |
 | --- | --- |
-| Apple Silicon | `Cuttle-0.1.0-alpha.23-macos-arm64.zip` |
-| Intel | `Cuttle-0.1.0-alpha.23-macos-x86_64.zip` |
+| Apple Silicon (M series) | `macos-arm64.zip` |
+| Intel | `macos-x86_64.zip` |
 
-Unzip it, move `Cuttle.app` to Applications, and launch it. Cuttle appears in the menu bar. These alpha archives are ad hoc signed and have not been notarized by Apple. The release notes describe the checks completed and the remaining compatibility checks.
+Unzip the download, move `Cuttle.app` to **Applications**, and open it. Look for Cuttle in the menu bar.
 
-## Use
+> [!NOTE]
+> Alpha builds are signed ad hoc and have not been notarized by Apple. The release page lists what has been tested.
 
-- Drag files onto the drop target, or choose **Open Files…** from the menu.
-- Choose an action in **Destination**. For a batch, Cuttle offers actions shared by the selected files.
-- Convert, then choose **Show in Finder** to reveal the results. **Back** returns to the settings for the current files.
-- Drop another file or batch onto the panel to replace the selection, including from the success screen.
+## Convert
 
-Original files are preserved. In Settings, choose where results are saved, position the drop target, enable **Launch at login**, or set the success screen to close automatically after a custom delay. Auto-close is off by default; failed conversions stay open.
+1. Drag one or more files onto the drop target, or choose **Open Files…** from the menu bar.
+2. Select a destination format. A batch offers the actions shared by all selected files.
+3. Convert and choose **Show in Finder** to reveal the results. Drop new files onto the panel to start again.
+
+For images, adjust **Quality** to control compression, limit the **Maximum edge** to resize while preserving proportions, or turn on **Remove metadata** to omit source metadata such as EXIF and GPS. Quality starts at 100% in formats with a quality control. The original files stay intact.
 
 ## Formats
 
@@ -45,20 +56,10 @@ Original files are preserved. In Settings, choose where results are saved, posit
 
 Mixed extensions are supported when the files share an action. See the [format table](docs/formats.md) for input extensions and limitations.
 
-## Image size and metadata
+## Project links
 
-- **Quality** defaults to 100% and can be adjusted from 10 to 100% for JPEG, HEIC, WebP, and AVIF. To reduce an existing JPEG, choose **Convert to JPG** and lower its quality. File size depends on the image and output format.
-- **Maximum edge** limits the longest side in pixels while preserving proportions. Smaller images keep their size. Leave it empty to retain the original dimensions.
-- **Remove metadata** creates the output without copying source metadata, including EXIF and GPS. The original file is preserved.
+[Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-[Build from source](docs/build.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
+Found a bug or need a format? Include your Cuttle version, macOS version, input format, and steps to reproduce. [Open an issue](https://github.com/savikov/Cuttle/issues/new/choose) or [message me on Telegram](https://t.me/savikov).
 
-## Feedback
-
-Found a bug, need a format, or have an idea? Send a message with your Cuttle version, macOS version, input format, and steps to reproduce the issue. [Contact on Telegram](https://t.me/savikov)
-
-## License
-
-Cuttle is released under the [MIT license](LICENSE). Bundled components have their own [licenses and notices](THIRD_PARTY_NOTICES.md).
-
-Developed by [Smokin'SexyDrew](https://t.co/w948AYxyPh).
+Cuttle is developed by [Smokin'SexyDrew](https://t.co/w948AYxyPh) and released under the [MIT license](LICENSE). See the [third-party notices](THIRD_PARTY_NOTICES.md) for bundled components.
